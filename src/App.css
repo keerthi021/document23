@@ -411,3 +411,63 @@ body {
     padding: 6px 8px;
   }
 }
+/* Navbar container fix */
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto; /* center horizontally */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+/* Navbar links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed; /* fixed to viewport */
+    top: 60px;
+    right: 0;
+    background-color: rgba(0,0,0,0.95);
+    flex-direction: column;
+    width: 200px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    padding: 20px;
+    border-radius: 0 0 0 10px;
+    gap: 15px;
+    z-index: 999; /* ensure it's above content */
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li a {
+    font-size: 18px;
+  }
+}
+
+/* Cart remove button (per item) */
+.cart-item .delete-btn {
+  background: crimson;
+  color: rgb(176, 16, 16);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-item .delete-btn:hover {
+  background: darkred;
+}

@@ -125,6 +125,7 @@ function App() {
                 <tr>
                   <th>Product</th>
                   <th>Price</th>
+                  <th>Remove</th>
                 </tr>
               </thead>
               <tbody>
@@ -132,17 +133,25 @@ function App() {
                   <tr key={index}>
                     <td>{item.name}</td>
                     <td>{item.price}</td>
+                    <td>
+                      <button
+                        className="delete-btn"
+                        onClick={() =>
+                          setCart(cart.filter((_, i) => i !== index))
+                        }
+                      >
+                        Remove
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <div className="total">
-              Total: ${cart.reduce((acc, item) => acc + parseInt(item.price.replace('$','')),0)}
+              Total: ${cart.reduce((acc, item) => acc + parseInt(item.price.replace("$", "")), 0)}
             </div>
             <button className="checkout-btn">Checkout</button>
-  <button className="remove-all-btn" onClick={() => setCart([])}>Remove All</button>
           </div>
-          
         )}
       </section>
     </div>
